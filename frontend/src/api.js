@@ -1,5 +1,5 @@
 // Fetch wrapper: adds the access token and silently refreshes it once on a 401
-const BASE = import.meta.env.VITE_API_URL || '/api';
+const BASE = (import.meta.env.VITE_API_URL || 'https://webdev3-capstone.onrender.com/api').replace(/\/+$/, '');
 
 export const tokens = {
   get access() { return localStorage.getItem('accessToken'); },
