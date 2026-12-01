@@ -1,0 +1,158 @@
+/* LearnHub design: ink-blue + pencil-yellow, serif reading text, "book spine" course cards */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
+
+:root {
+  --ink: #12203b;
+  --ink-soft: #46526b;
+  --surface: #f2f4f9;
+  --panel: #ffffff;
+  --line: #d8deea;
+  --blue: #2446c8;
+  --blue-dark: #1a349b;
+  --gold: #f2b01e;
+  --mint: #1e7f4f;
+  --rose: #b4233c;
+  --violet: #6a3fb5;
+  --sans: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+a { color: var(--blue); }
+h1, h2, h3 { font-family: var(--sans); letter-spacing: -0.02em; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 800; margin: 0 0 1.25rem; }
+h2 { font-size: 1.45rem; font-weight: 800; margin: 0 0 .9rem; }
+h3 { font-size: 1.1rem; font-weight: 600; margin: 1.4rem 0 .5rem; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Top bar ---------- */
+.nav {
+  display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap;
+  padding: .85rem 1.75rem;
+  background: var(--panel);
+  border-bottom: 2px solid var(--ink);
+}
+.brand { display: inline-flex; align-items: center; font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink) !important; text-decoration: none; }
+.brand::before { content: ""; width: .85em; height: .85em; margin-right: .45rem; background: var(--gold); border: 2px solid var(--ink); border-radius: 3px 10px 3px 3px; }
+.nav nav { flex: 1; display: flex; gap: 1.25rem; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.nav a:hover { color: var(--blue); }
+.nav nav a.active { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 4px; text-underline-offset: 8px; }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.who { color: var(--ink-soft); font-size: .92rem; }
+
+/* ---------- Layout ---------- */
+.container { max-width: 1060px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.panel > p { font-family: var(--serif); font-size: 1.05rem; max-width: 68ch; }
+.narrow { max-width: 440px; margin: 2.5rem auto; border-top: 6px solid var(--gold); }
+.row { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; }
+.between { justify-content: space-between; }
+.split { display: flex; gap: 1.5rem; align-items: flex-start; }
+.side { width: 280px; flex-shrink: 0; }
+.grow { flex: 1; min-width: 0; }
+
+/* ---------- Course cards: each one is a book with a colored spine ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.25rem; }
+.card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 10px solid var(--blue);
+  border-radius: 4px 12px 12px 4px;
+  padding: 1.1rem 1.25rem 1.2rem;
+}
+.grid .card:nth-child(5n + 2) { border-left-color: var(--gold); }
+.grid .card:nth-child(5n + 3) { border-left-color: var(--mint); }
+.grid .card:nth-child(5n + 4) { border-left-color: var(--rose); }
+.grid .card:nth-child(5n + 5) { border-left-color: var(--violet); }
+.card:hover { background: #f8f9fd; border-color: var(--ink); }
+.card h3 { margin: 0 0 .4rem; font-size: 1.2rem; font-weight: 800; color: var(--ink); }
+.card p { font-family: var(--serif); margin: 0 0 .8rem; color: var(--ink-soft); }
+
+/* ---------- Forms ---------- */
+label { display: block; margin-bottom: 1rem; font-weight: 600; font-size: .95rem; }
+input, select, textarea {
+  display: block; width: 100%; margin-top: .35rem; padding: .6rem .75rem;
+  border: 1.5px solid #a9b4c8; border-radius: 8px; background: #fff; color: var(--ink);
+  font: inherit; font-weight: 400;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--blue); }
+.search { width: 270px; margin: 0; }
+fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 1.1rem; padding: .9rem 1.1rem 1rem; }
+legend { font-weight: 800; padding: 0 .45rem; }
+
+/* Quiz answer rows */
+.option {
+  display: flex; align-items: center; gap: .7rem;
+  margin: .5rem 0; padding: .6rem .8rem;
+  border: 1.5px solid var(--line); border-radius: 8px;
+  font-weight: 400; cursor: pointer;
+}
+.option:hover { border-color: var(--ink-soft); }
+.option:has(input[type="radio"]:checked) { border-color: var(--blue); background: #eef1fd; font-weight: 600; }
+.option input[type="radio"] { width: auto; margin: 0; accent-color: var(--blue); }
+/* instructor quiz builder rows hold a text box, so no boxed look there */
+.option:has(input:not([type="radio"])) { border: 0; padding: 0; background: none; cursor: default; }
+.option:has(input:not([type="radio"])) input:not([type="radio"]) { margin: 0; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block; background: var(--blue); color: #fff; border: 2px solid var(--blue);
+  border-radius: 999px; padding: .55rem 1.3rem; font: inherit; font-weight: 600;
+  cursor: pointer; text-decoration: none; line-height: 1.3;
+}
+.btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: #fff; }
+.btn.small { padding: .25rem .85rem; font-size: .88rem; }
+.btn.danger { background: var(--rose); border-color: var(--rose); }
+.btn.danger:hover { background: #8f1b2f; border-color: #8f1b2f; }
+
+/* ---------- Messages and status ---------- */
+.muted { color: var(--ink-soft); }
+.error { color: var(--rose); font-weight: 600; }
+.ok { color: var(--mint); font-weight: 600; }
+.badge { display: inline-block; margin-left: .4rem; padding: .05rem .6rem; font-size: .8rem; font-weight: 600; border: 1.5px solid currentColor; border-radius: 999px; }
+.badge.approved { color: var(--mint); }
+.badge.pending { color: #8a5a00; }
+.badge.blocked { color: var(--rose); }
+
+/* ---------- Progress: thick pencil-yellow bar ---------- */
+.bar { flex: 1; height: 14px; margin: .7rem 0 .4rem; background: #e3e8f2; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.bar div { height: 100%; background: var(--gold); border-right: 1.5px solid var(--ink); transition: width .4s ease; }
+.progress-line { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.progress-line .bar { margin: 0; }
+.progress-line .muted { white-space: nowrap; font-weight: 600; }
+
+/* ---------- Lessons: sidebar list and reading column ---------- */
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { padding: .45rem 0; border-bottom: 1px solid #e8ecf4; }
+.list small { display: block; }
+.link-btn { background: none; border: 0; border-left: 4px solid transparent; padding: 0 0 0 .6rem; font: inherit; font-weight: 600; color: var(--blue); cursor: pointer; text-align: left; }
+.link-btn.on { color: var(--ink); border-left-color: var(--gold); }
+.lesson-body { font-family: var(--serif); font-size: 1.15rem; line-height: 1.8; max-width: 66ch; white-space: pre-wrap; margin: 1.1rem 0 1.75rem; }
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .65rem .7rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-weight: 600; font-size: .92rem; color: var(--ink-soft); border-bottom: 2px solid var(--ink); }
+tbody tr:hover { background: #f8f9fd; }
+
+@media (max-width: 760px) {
+  .nav { padding: .75rem 1rem; gap: 1rem; }
+  .split { flex-direction: column; }
+  .side { width: 100%; }
+  .search { width: 100%; }
+  .container { padding-top: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
