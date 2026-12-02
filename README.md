@@ -171,3 +171,10 @@ Import `docs/LearnHub.postman_collection.json`. Run `npm run seed` first, then w
 
 ## Deployment
 MongoDB Atlas for the database, Render for the backend (set the env variables there), Vercel or Netlify for the frontend (set `VITE_API_URL`, and add a rewrite of all paths to `index.html` for React Router). Set `CLIENT_URL` on the backend to the frontend URL.
+
+
+
+## Live Deployment
+
+- **Frontend (Vercel):** https://webdev3-capstone.vercel.app/
+- **Backend (Render):** https://webdev3-capstone.onrender.com/
